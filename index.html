@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>the focus room · study desk</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,400;12..96,500&family=Instrument+Serif:ital@0;1&family=Playfair+Display&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#F5EFE7,#1C1419);--card:light-dark(#FFFDF9,#281D25);--ink:light-dark(#4B2550,#F1E6EC);--mute:light-dark(#6E5868,#BBA9B6);--line:light-dark(#E6DCD2,#3C2D38);--soft:light-dark(#EDE3EA,#3A2B36)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Bricolage Grotesque',system-ui,sans-serif;overflow-x:clip}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:16px max(4vw,16px);border-bottom:1px solid var(--line)}
+.logo{font-family:'Playfair Display',serif;font-size:21px}
+.store{margin-left:auto;font-size:13px;color:var(--mute)}
+main{display:flex;flex-wrap:wrap;gap:24px;padding:24px max(4vw,16px) 48px;max-width:1360px;margin:0 auto}
+.left{flex:999 1 560px;display:flex;flex-direction:column;gap:16px}
+.right{flex:1 1 320px;display:flex;flex-direction:column;gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+.card h2{margin:0 0 12px;font-size:16px;font-weight:500}
+.mute{color:var(--mute);font-size:13px}
+.tv{position:relative;aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:#2A1A27}
+.tv iframe,.tv #player{position:absolute;inset:0;width:100%;height:100%;border:0}
+.warn{background:#FFF1B5;color:#43302E;border-radius:12px;padding:12px 16px;font-size:14px;display:none}
+.now{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px}
+.now b{font-size:19px;font-weight:500}
+.status{font-size:14px;color:var(--mute)}
+.meter{height:6px;border-radius:3px;background:var(--soft);overflow:hidden;position:relative;margin-top:6px}
+.meter i{display:block;height:100%;width:0;background:var(--ink)}
+.meter s{position:absolute;left:80%;top:0;bottom:0;width:2px;background:var(--mute)}
+.pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
+.pick button{background:none;border:1px solid var(--line);border-radius:12px;padding:8px;text-align:left;font-size:14px}
+.pick button[aria-pressed=true]{outline:2px solid var(--ink);outline-offset:1px}
+.pick img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px;margin-bottom:6px;background:var(--soft)}
+.pick small{display:block;color:var(--mute);font-size:12px}
+.stats{display:flex;gap:28px;margin-bottom:16px}
+.stats b{display:block;font-size:34px;font-weight:300;line-height:1.1;font-variant-numeric:tabular-nums}
+.week{display:flex;align-items:flex-end;gap:8px;height:96px}
+.week div{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end}
+.week i{display:block;width:100%;border-radius:6px;background:var(--soft);min-height:4px}
+.week .today i{background:var(--ink)}
+.week span,.habit span{font-size:12px;color:var(--mute)}
+.habit{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;text-align:center}
+.habit i{width:22px;height:22px;border-radius:50%;border:1.5px solid var(--line);margin:0 auto;display:block}
+.habit i.on{background:var(--ink);border-color:var(--ink)}
+.log{list-style:none;margin:0;padding:0}
+.log li{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--line);font-size:14px}
+.log li div{flex:1}
+.log small{display:block;color:var(--mute);font-size:12px}
+.x{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:none;color:var(--mute)}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.btn{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:14px}
+footer{text-align:center;padding:0 16px 32px;font-size:12px;color:var(--mute)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+<svg width="28" height="28" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M9 6h14l-4 9h-6z" fill="currentColor"/><circle cx="16" cy="12" r="1.8" fill="#FFF1B5" stroke="none"/><path d="M16 15v10M10 26h12"/></svg>
+<span class="logo">the focus room.</span>
+<span class="store" id="store">Checking storage…</span>
+</header>
+<main>
+<section class="left" aria-label="Timer">
+<div class="warn" id="warn">This page needs to be opened from its website address (https://…). Opened as a file on your computer, YouTube may refuse to play.</div>
+<div class="tv"><div id="player"></div></div>
+<div>
+<div class="now"><b id="vName"></b><span class="mute" id="vFmt"></span></div>
+<div class="status" id="status">Press play on the video to start.</div>
+<div class="meter" aria-hidden="true"><i id="wBar"></i><s></s></div>
+</div>
+<div class="card">
+<h2>Pick a timer</h2>
+<div class="pick" id="pick"></div>
+</div>
+</section>
+
+<aside class="right" aria-label="Widgets">
+<div class="card">
+<div style="display:flex;justify-content:space-between;align-items:baseline"><h2>Today</h2><span class="mute">auto-logged</span></div>
+<div class="stats"><div><b id="tMin">0m</b><span class="mute">focused</span></div><div><b id="tCnt">0</b><span class="mute">sessions</span></div></div>
+<div class="week" id="week" aria-label="Focused minutes, last 7 days"></div>
+</div>
+<div class="card">
+<div style="display:flex;justify-content:space-between;align-items:baseline"><h2>Study 2 hours</h2><span class="mute">auto</span></div>
+<div class="habit" id="habit"></div>
+</div>
+<div class="card">
+<h2>Session log</h2>
+<ul class="log" id="log"></ul>
+<p class="mute" id="empty" style="margin:0">No sessions yet. Watch a focus block to the end and it shows up here.</p>
+<div class="tools">
+<button class="btn" id="backup" type="button">Download backup</button>
+<label class="btn" style="display:inline-flex;align-items:center">Restore backup<input type="file" id="restore" accept="application/json,.json" style="display:none"></label>
+<button class="btn" id="clear" type="button">Clear all</button>
+</div>
+<p class="mute" id="toolMsg" style="margin:8px 0 0" aria-live="polite"></p>
+</div>
+</aside>
+</main>
+<footer>Vol.1 · Your study log stays in this browser.</footer>
+
+<script>
+/* ===== Timers you can pick =====
+   Add a video: copy one line and change it.
+   id = the part after youtu.be/   f = focus minutes   b = break minutes   n = number of focus sessions
+   intro = seconds before Focus 1 starts (3 for every video so far, same as the chapters "Focus 2" = 25:03 etc.) */
+const VIDEOS=[
+ {id:'EOJkeToZjZ4',name:'Snow Day Crush',f:90,b:15,n:3,intro:3},
+ {id:'xX3wVU_Mxfw',name:'Vanilla Moon',f:45,b:10,n:4,intro:3},
+ {id:'hewWGqz2AB8',name:'Peppermint Rose',f:50,b:10,n:4,intro:3},
+ {id:'FqKUUUFKqo0',name:'Evergreen Star',f:120,b:15,n:2,intro:3},
+ {id:'pHrEs8p_iCY',name:'Little Red Nose',f:25,b:5,n:6,intro:3},
+ {id:'JJLdSQ9fn-4',name:'Holiday Shine',f:50,b:10,n:3,intro:3},
+ {id:'41I5Ap5NfMI',name:'Lovely Day',f:25,b:5,n:4,intro:3},
+ {id:'Rxuurw_EXt4',name:'Honey Fig',f:25,b:5,n:6,intro:3},
+ {id:'INywhBc-0Do',name:'Lavender Lemonade',f:25,b:5,n:4,intro:3},
+ {id:'gUPPwv8cCOg',name:'Olive Theory',f:15,b:5,n:4,intro:3}
+];
+const COUNT_AT=0.8; /* a focus block is logged when at least 80% of it was really played */
+
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const localDate=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const newId=()=>(crypto.randomUUID?crypto.randomUUID():Date.now()+'-'+Math.random().toString(36).slice(2));
+if(location.protocol==='file:')$('warn').style.display='block';
+
+function focusBlocks(v){const out=[];for(let k=1;k<=v.n;k++){const start=v.intro+(k-1)*(v.f+v.b)*60;out.push({k,start,end:start+v.f*60})}return out}
+
+let db=null,mem=[];
+function openDB(){return new Promise(res=>{try{const q=indexedDB.open('focusroom',1);q.onupgradeneeded=()=>{const s=q.result.createObjectStore('sessions',{keyPath:'id'});s.createIndex('localDate','localDate')};q.onsuccess=()=>{db=q.result;res()};q.onerror=()=>res()}catch(e){res()}})}
+function tx(fn){return new Promise(res=>{if(!db)return res();try{const t=db.transaction('sessions','readwrite');fn(t.objectStore('sessions'));t.oncomplete=()=>res();t.onerror=()=>res()}catch(e){res()}})}
+function putRecs(recs){recs.forEach(r=>{mem=mem.filter(x=>x.id!==r.id);mem.push(r)});return tx(s=>recs.forEach(r=>s.put(r)))}
+function delRec(id){mem=mem.filter(x=>x.id!==id);return tx(s=>s.delete(id))}
+function clearAll(){mem=[];return tx(s=>s.clear())}
+function loadAll(){return new Promise(res=>{if(!db)return res();try{const q=db.transaction('sessions').objectStore('sessions').getAll();q.onsuccess=()=>{mem=q.result||[];res()};q.onerror=()=>res()}catch(e){res()}})}
+
+let v=VIDEOS[0],blocks=focusBlocks(v),playId=newId(),watched={},done=new Set(),player=null,lastT=null,lastWall=null;
+
+function checkDone(t){
+  const fresh=[];
+  blocks.forEach(b=>{
+    if(done.has(b.k)||t<b.end)return;
+    const need=(b.end-b.start)*COUNT_AT;
+    if((watched[b.k]||0)>=need){
+      done.add(b.k);const now=new Date();
+      fresh.push({id:playId+':'+b.k,playId,videoId:v.id,videoName:v.name,focusIndex:b.k,focusMinutes:v.f,endedAt:now.toISOString(),localDate:localDate(now),tz:Intl.DateTimeFormat().resolvedOptions().timeZone});
+    }
+  });
+  if(fresh.length)putRecs(fresh).then(renderWidgets);
+}
+
+function poll(){
+  if(!player||!player.getCurrentTime)return;
+  const playing=player.getPlayerState&&player.getPlayerState()===1;
+  const t=player.getCurrentTime()||0,wall=performance.now();
+  if(playing&&lastT!==null){
+    const dv=t-lastT,dw=(wall-lastWall)/1000*(player.getPlaybackRate?player.getPlaybackRate():1);
+    if(dv>0&&Math.abs(dv-dw)<5){
+      blocks.forEach(b=>{const a=Math.max(b.start,lastT),z=Math.min(b.end,t);if(z>a)watched[b.k]=(watched[b.k]||0)+(z-a)});
+    }
+  }
+  lastT=t;lastWall=wall;
+  checkDone(t);
+  renderStatus(t,playing);
+}
+
+function renderStatus(t,playing){
+  const b=blocks.find(x=>t>=x.start&&t<x.end);
+  if(b){const p=Math.min(100,Math.round((watched[b.k]||0)/(b.end-b.start)*100));
+    $('status').textContent='Focus '+b.k+' of '+v.n+(done.has(b.k)?' · logged':' · '+p+'% played'+(playing?'':' · paused'));
+    $('wBar').style.width=(done.has(b.k)?100:p)+'%';}
+  else{const n=blocks.filter(x=>done.has(x.k)).length;$('status').textContent=t<v.intro?'Starting…':n+' of '+v.n+' focus sessions logged from this play';$('wBar').style.width='0%'}
+}
+
+function loadVideo(nv,autoplay){
+  v=nv;blocks=focusBlocks(v);playId=newId();watched={};done=new Set();lastT=null;
+  $('vName').textContent=v.name;$('vFmt').textContent=v.f+'/'+v.b+' × '+v.n+' · no music, just bells';
+  document.querySelectorAll('#pick button').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.id===v.id)));
+  if(player&&player.loadVideoById){autoplay?player.loadVideoById(v.id):player.cueVideoById(v.id)}
+  renderStatus(0,false);
+}
+
+function renderPick(){
+  $('pick').innerHTML=VIDEOS.map(x=>'<button type="button" data-id="'+esc(x.id)+'" aria-pressed="false"><img alt="" loading="lazy" src="https://i.ytimg.com/vi/'+encodeURIComponent(x.id)+'/mqdefault.jpg">'+esc(x.name)+'<small>'+x.f+'/'+x.b+' × '+x.n+'</small></button>').join('');
+}
+
+function renderWidgets(){
+  const today=localDate(new Date()),by={};mem.forEach(r=>{by[r.localDate]=(by[r.localDate]||0)+r.focusMinutes});
+  const tr=mem.filter(r=>r.localDate===today),tm=tr.reduce((a,r)=>a+r.focusMinutes,0);
+  $('tMin').textContent=tm>=60?Math.floor(tm/60)+'h '+(tm%60)+'m':tm+'m';$('tCnt').textContent=tr.length;
+  const days=[];for(let i=6;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);days.push(d)}
+  const max=Math.max(120,...days.map(d=>by[localDate(d)]||0)),wd=d=>d.toLocaleDateString('en',{weekday:'narrow'});
+  $('week').innerHTML=days.map(d=>{const ld=localDate(d),m=by[ld]||0;return '<div class="'+(ld===today?'today':'')+'" title="'+m+' min"><i style="height:'+Math.max(4,m/max*76)+'px"></i><span>'+wd(d)+'</span></div>'}).join('');
+  $('habit').innerHTML=days.map(d=>'<span>'+wd(d)+'</span>').join('')+days.map(d=>{const ok=(by[localDate(d)]||0)>=120;return '<i class="'+(ok?'on':'')+'" aria-label="'+d.toLocaleDateString('en',{weekday:'long'})+': '+(ok?'done':'not yet')+'"></i>'}).join('');
+  const recent=[...mem].sort((a,b)=>String(b.endedAt).localeCompare(String(a.endedAt))).slice(0,10);
+  $('log').innerHTML=recent.map(r=>'<li><div>'+esc(r.videoName)+' · Focus '+esc(r.focusIndex)+'<small>'+esc(r.focusMinutes)+' min · '+esc(new Date(r.endedAt).toLocaleString('en',{month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'}))+'</small></div><button class="x" type="button" data-del="'+esc(r.id)+'" aria-label="Delete this session">×</button></li>').join('');
+  $('empty').style.display=mem.length?'none':'block';
+}
+
+$('pick').addEventListener('click',e=>{const b=e.target.closest('button');if(b)loadVideo(VIDEOS.find(x=>x.id===b.dataset.id),true)});
+$('log').addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(b)delRec(b.dataset.del).then(renderWidgets)});
+$('backup').addEventListener('click',()=>{
+  const blob=new Blob([JSON.stringify(mem,null,2)],{type:'application/json'}),a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);a.download='focus-room-log-'+localDate(new Date())+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+  $('toolMsg').textContent='Saved '+mem.length+' sessions to a file.';
+});
+$('restore').addEventListener('change',e=>{
+  const f=e.target.files[0];if(!f)return;
+  f.text().then(t=>{const arr=JSON.parse(t);if(!Array.isArray(arr))throw 0;
+    const ok=arr.filter(r=>r&&typeof r.id==='string'&&typeof r.localDate==='string'&&Number.isFinite(r.focusMinutes)).map(r=>({id:r.id,playId:String(r.playId||''),videoId:String(r.videoId||''),videoName:String(r.videoName||''),focusIndex:Number(r.focusIndex)||0,focusMinutes:r.focusMinutes,endedAt:String(r.endedAt||''),localDate:r.localDate,tz:String(r.tz||'')}));
+    return putRecs(ok).then(()=>{renderWidgets();$('toolMsg').textContent='Restored '+ok.length+' sessions. Ones you already had were not doubled.'})})
+  .catch(()=>{$('toolMsg').textContent='That file could not be read.'});e.target.value='';
+});
+let armed=false;
+$('clear').addEventListener('click',()=>{if(!armed){armed=true;$('clear').textContent='Click again to delete all';$('toolMsg').textContent='This removes every session in this browser. Download a backup first if you want to keep them.';setTimeout(()=>{armed=false;$('clear').textContent='Clear all'},5000);return}
+  armed=false;$('clear').textContent='Clear all';clearAll().then(()=>{renderWidgets();$('toolMsg').textContent='All sessions deleted.'})});
+
+window.onYouTubeIframeAPIReady=()=>{
+  player=new YT.Player('player',{host:'https://www.youtube-nocookie.com',videoId:v.id,
+    playerVars:{rel:0,playsinline:1,origin:location.origin},
+    events:{onStateChange:()=>poll()}});
+};
+renderPick();loadVideo(v,false);renderWidgets();
+openDB().then(loadAll).then(()=>{
+  renderWidgets();
+  $('store').textContent=db?'Saved in this browser':'Storage unavailable: the log lasts until you close the page';
+  try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+});
+setInterval(poll,1000);
+const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';document.head.appendChild(s);
+}
+</script>
+</body>
+</html>
