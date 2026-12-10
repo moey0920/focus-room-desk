@@ -8,21 +8,25 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,400;12..96,500&family=Instrument+Serif:ital@0;1&family=Playfair+Display&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#F5EFE7,#1C1419);--card:light-dark(#FFFDF9,#281D25);--ink:light-dark(#4B2550,#F1E6EC);--mute:light-dark(#6E5868,#BBA9B6);--line:light-dark(#E6DCD2,#3C2D38);--soft:light-dark(#EDE3EA,#3A2B36)}
+:root{color-scheme:light dark;--bg:light-dark(#F5EFE7,#1C1419);--card:light-dark(#FFFDF9,#281D25);--ink:light-dark(#4B2550,#F1E6EC);--mute:light-dark(#6E5868,#BBA9B6);--line:light-dark(#E6DCD2,#3C2D38);--soft:light-dark(#EDE3EA,#3A2B36);--note:light-dark(#FFF8DC,#3A3122)}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Bricolage Grotesque',system-ui,sans-serif;overflow-x:clip}
-button,input{font:inherit;color:inherit}
+button,input,select{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:2px solid var(--ink);outline-offset:2px}
-header{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:16px max(4vw,16px);border-bottom:1px solid var(--line)}
-.logo{font-family:'Playfair Display',serif;font-size:21px}
-.store{margin-left:auto;font-size:13px;color:var(--mute)}
-main{display:flex;flex-wrap:wrap;gap:24px;padding:24px max(4vw,16px) 48px;max-width:1360px;margin:0 auto}
-.left{flex:999 1 560px;display:flex;flex-direction:column;gap:16px}
-.right{flex:1 1 320px;display:flex;flex-direction:column;gap:16px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
-.card h2{margin:0 0 12px;font-size:16px;font-weight:500}
 .mute{color:var(--mute);font-size:13px}
+.btn{min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:14px;display:inline-flex;align-items:center;gap:6px}
+.btn.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+.card h2{margin:0;font-size:16px;font-weight:500}
+
+header{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:14px 2vw;border-bottom:1px solid var(--line)}
+.logo{font-family:'Playfair Display',serif;font-size:21px}
+.hright{margin-left:auto;display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+
+main{--stage:min(calc((100vh - 230px) * 16 / 9),64vw);display:grid;grid-template-columns:minmax(0,var(--stage)) minmax(300px,1fr);gap:24px;padding:24px 2vw 40px;align-items:start}
+@media (max-width:900px){main{grid-template-columns:minmax(0,1fr)}}
+.stage{display:flex;flex-direction:column;gap:14px}
 .tv{position:relative;aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:#2A1A27}
 .tv iframe,.tv #player{position:absolute;inset:0;width:100%;height:100%;border:0}
 .warn{background:#FFF1B5;color:#43302E;border-radius:12px;padding:12px 16px;font-size:14px;display:none}
@@ -32,29 +36,74 @@ main{display:flex;flex-wrap:wrap;gap:24px;padding:24px max(4vw,16px) 48px;max-wi
 .meter{height:6px;border-radius:3px;background:var(--soft);overflow:hidden;position:relative;margin-top:6px}
 .meter i{display:block;height:100%;width:0;background:var(--ink)}
 .meter s{position:absolute;left:80%;top:0;bottom:0;width:2px;background:var(--mute)}
-.pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
+.pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:12px}
 .pick button{background:none;border:1px solid var(--line);border-radius:12px;padding:8px;text-align:left;font-size:14px}
 .pick button[aria-pressed=true]{outline:2px solid var(--ink);outline-offset:1px}
 .pick img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px;margin-bottom:6px;background:var(--soft)}
 .pick small{display:block;color:var(--mute);font-size:12px}
-.stats{display:flex;gap:28px;margin-bottom:16px}
-.stats b{display:block;font-size:34px;font-weight:300;line-height:1.1;font-variant-numeric:tabular-nums}
+
+.breakbar{display:none;align-items:center;flex-wrap:wrap;gap:10px 16px;background:var(--ink);color:var(--bg);border-radius:16px;padding:14px 20px}
+.breakbar.on{display:flex}
+.breakbar b{font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;font-size:26px}
+.breakbar .btn{margin-left:auto;background:transparent;color:inherit;border-color:currentColor}
+
+.side{display:flex;flex-direction:column;gap:16px}
+.sidehead{display:flex;align-items:center;gap:10px}
+.sidehead h2{margin:0 auto 0 0;font-size:15px;font-weight:500;color:var(--mute)}
+.wgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;align-items:start}
+.wh{display:flex;align-items:baseline;gap:8px;margin-bottom:12px}
+.wh .mute{margin-left:auto}
+.wedit{display:none;margin-left:auto;gap:4px}
+body.editing .wedit{display:flex}
+body.editing .wh .mute{display:none}
+.ib{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:none;color:var(--mute);font-size:15px;line-height:1}
+.addw{display:none;border:1.5px dashed var(--line);border-radius:16px;padding:14px 16px}
+body.editing .addw{display:block}
+.addw .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+
+.stats{display:flex;gap:26px;margin-bottom:14px}
+.stats b{display:block;font-size:32px;font-weight:300;line-height:1.1;font-variant-numeric:tabular-nums}
 .week{display:flex;align-items:flex-end;gap:8px;height:96px}
 .week div{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end}
 .week i{display:block;width:100%;border-radius:6px;background:var(--soft);min-height:4px}
 .week .today i{background:var(--ink)}
-.week span,.habit span{font-size:12px;color:var(--mute)}
-.habit{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;text-align:center}
-.habit i{width:22px;height:22px;border-radius:50%;border:1.5px solid var(--line);margin:0 auto;display:block}
-.habit i.on{background:var(--ink);border-color:var(--ink)}
-.log{list-style:none;margin:0;padding:0}
-.log li{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--line);font-size:14px}
+.week span{font-size:12px;color:var(--mute)}
+details summary{cursor:pointer;font-size:13px;color:var(--mute);margin-top:12px}
+.log{list-style:none;margin:6px 0 0;padding:0}
+.log li{display:flex;align-items:center;gap:10px;padding:7px 0;border-top:1px solid var(--line);font-size:14px}
 .log li div{flex:1}
 .log small{display:block;color:var(--mute);font-size:12px}
-.x{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:none;color:var(--mute)}
-.tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
-.btn{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:14px}
-footer{text-align:center;padding:0 16px 32px;font-size:12px;color:var(--mute)}
+
+.hab{display:grid;grid-template-columns:minmax(0,1fr) repeat(7,26px) auto;gap:8px 6px;align-items:center;font-size:14px}
+.hab .d{font-size:11px;color:var(--mute);text-align:center}
+.dot{width:24px;height:24px;border-radius:50%;border:1.5px solid var(--line);background:none;padding:0;display:block;margin:0 auto}
+.dot.on{background:var(--ink);border-color:var(--ink)}
+span.dot{cursor:default}
+.hx{display:flex;align-items:center;gap:4px}
+.hx>*{display:none}
+body.editing .hx>*{display:inline-block}
+.hab select{border:1px solid var(--line);border-radius:8px;background:var(--card);font-size:13px;padding:2px 4px}
+
+.add{display:flex;gap:8px;margin-top:12px}
+.add input{flex:1;min-height:40px;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:0 12px;font-size:16px}
+.todo{list-style:none;margin:0;padding:0}
+.todo li{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line)}
+.todo li:first-child{border-top:0}
+.todo input[type=checkbox]{width:22px;height:22px;accent-color:var(--ink);flex:none}
+.todo label{flex:1;cursor:pointer}
+.todo .done label{color:var(--mute);text-decoration:line-through}
+.todo .ib{width:30px;height:30px}
+
+.data{font-size:13px;color:var(--mute)}
+.data .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+footer{text-align:center;padding:0 16px 28px;font-size:12px;color:var(--mute)}
+
+body.immersed{overflow:hidden}
+body.immersed .tv{position:fixed;inset:0;border-radius:0;z-index:50;background:#000;aspect-ratio:auto}
+.fm{display:none;position:fixed;right:20px;bottom:20px;z-index:60;gap:8px;opacity:.35;transition:opacity .2s}
+.fm:hover,.fm:focus-within{opacity:1}
+body.immersed .fm{display:flex}
+.fm .btn{background:rgba(20,12,18,.75);color:#F7F0E3;border-color:rgba(247,240,227,.4)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -62,11 +111,16 @@ footer{text-align:center;padding:0 16px 32px;font-size:12px;color:var(--mute)}
 <header>
 <svg width="28" height="28" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M9 6h14l-4 9h-6z" fill="currentColor"/><circle cx="16" cy="12" r="1.8" fill="#FFF1B5" stroke="none"/><path d="M16 15v10M10 26h12"/></svg>
 <span class="logo">the focus room.</span>
-<span class="store" id="store">Checking storage…</span>
+<div class="hright">
+<span class="mute" id="store">Checking storage…</span>
+<button class="btn pri" id="fmBtn" type="button">Focus mode</button>
+</div>
 </header>
+
 <main>
-<section class="left" aria-label="Timer">
+<section class="stage" aria-label="Timer">
 <div class="warn" id="warn">This page needs to be opened from its website address (https://…). Opened as a file on your computer, YouTube may refuse to play.</div>
+<div class="breakbar" id="breakbar" role="status"><span><b id="brTime">5:00</b> <span id="brText">of break left. The timer comes back when focus starts.</span></span><button class="btn" id="brBack" type="button">Back to the timer</button></div>
 <div class="tv"><div id="player"></div></div>
 <div>
 <div class="now"><b id="vName"></b><span class="mute" id="vFmt"></span></div>
@@ -79,36 +133,30 @@ footer{text-align:center;padding:0 16px 32px;font-size:12px;color:var(--mute)}
 </div>
 </section>
 
-<aside class="right" aria-label="Widgets">
-<div class="card">
-<div style="display:flex;justify-content:space-between;align-items:baseline"><h2>Today</h2><span class="mute">auto-logged</span></div>
-<div class="stats"><div><b id="tMin">0m</b><span class="mute">focused</span></div><div><b id="tCnt">0</b><span class="mute">sessions</span></div></div>
-<div class="week" id="week" aria-label="Focused minutes, last 7 days"></div>
-</div>
-<div class="card">
-<div style="display:flex;justify-content:space-between;align-items:baseline"><h2>Study 2 hours</h2><span class="mute">auto</span></div>
-<div class="habit" id="habit"></div>
-</div>
-<div class="card">
-<h2>Session log</h2>
-<ul class="log" id="log"></ul>
-<p class="mute" id="empty" style="margin:0">No sessions yet. Watch a focus block to the end and it shows up here.</p>
-<div class="tools">
+<aside class="side" aria-label="Your desk">
+<div class="sidehead"><h2>Your desk</h2><button class="btn" id="editBtn" type="button" aria-pressed="false">Customize</button></div>
+<div class="wgrid" id="widgets"></div>
+<div class="addw" id="addw"><span class="mute">Add a widget</span><div class="row" id="addRow"></div></div>
+<details class="card data">
+<summary style="margin:0">Your data</summary>
+<p style="margin:10px 0 0">Everything stays in this browser. Download a backup now and then so you don't lose it.</p>
+<div class="row">
 <button class="btn" id="backup" type="button">Download backup</button>
-<label class="btn" style="display:inline-flex;align-items:center">Restore backup<input type="file" id="restore" accept="application/json,.json" style="display:none"></label>
-<button class="btn" id="clear" type="button">Clear all</button>
+<label class="btn">Restore backup<input type="file" id="restore" accept="application/json,.json" hidden></label>
+<button class="btn" id="clear" type="button">Clear study log</button>
 </div>
-<p class="mute" id="toolMsg" style="margin:8px 0 0" aria-live="polite"></p>
-</div>
+<p id="toolMsg" style="margin:8px 0 0" aria-live="polite"></p>
+</details>
 </aside>
 </main>
-<footer>Vol.1 · Your study log stays in this browser.</footer>
+<div class="fm"><button class="btn" id="fmDesk" type="button">Show desk</button><button class="btn" id="fmExit" type="button">Exit focus mode</button></div>
+<footer>Vol.2 · Your study log stays in this browser. A new day starts at 3 AM.</footer>
 
 <script>
 /* ===== Timers you can pick =====
    Add a video: copy one line and change it.
    id = the part after youtu.be/   f = focus minutes   b = break minutes   n = number of focus sessions
-   intro = seconds before Focus 1 starts (3 for every video so far, same as the chapters "Focus 2" = 25:03 etc.) */
+   intro = seconds before Focus 1 starts (3 for every video so far) */
 const VIDEOS=[
  {id:'EOJkeToZjZ4',name:'Snow Day Crush',f:90,b:15,n:3,intro:3},
  {id:'xX3wVU_Mxfw',name:'Vanilla Moon',f:45,b:10,n:4,intro:3},
@@ -121,40 +169,84 @@ const VIDEOS=[
  {id:'INywhBc-0Do',name:'Lavender Lemonade',f:25,b:5,n:4,intro:3},
  {id:'gUPPwv8cCOg',name:'Olive Theory',f:15,b:5,n:4,intro:3}
 ];
-const COUNT_AT=0.8; /* a focus block is logged when at least 80% of it was really played */
+const COUNT_AT=0.8;      /* a focus block is logged when at least 80% of it was really played */
+const DAY_START_HOUR=3;  /* a new day (and a fresh to-do list) starts at 3 AM */
 
 {
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pad=n=>String(n).padStart(2,'0');
 const localDate=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const shifted=d=>new Date(d.getTime()-DAY_START_HOUR*3600e3);
+const studyDay=d=>localDate(shifted(d));
+const today=()=>studyDay(new Date());
+const days7=()=>{const out=[],base=shifted(new Date());for(let i=6;i>=0;i--){const d=new Date(base);d.setDate(d.getDate()-i);out.push(d)}return out};
 const newId=()=>(crypto.randomUUID?crypto.randomUUID():Date.now()+'-'+Math.random().toString(36).slice(2));
+const mmss=s=>{s=Math.max(0,Math.ceil(s));return Math.floor(s/60)+':'+pad(s%60)};
 if(location.protocol==='file:')$('warn').style.display='block';
 
+/* ---------- storage (IndexedDB, version 2 keeps the Vol.1 study log) ---------- */
+const STORES=['sessions','todos','habits','habitLogs'];
+const S={sessions:[],todos:[],habits:[],habitLogs:[],settings:{}};
+let db=null;
+function openDB(){return new Promise(res=>{try{const q=indexedDB.open('focusroom',2);
+  q.onupgradeneeded=()=>{const d=q.result;
+    if(!d.objectStoreNames.contains('sessions')){const s=d.createObjectStore('sessions',{keyPath:'id'});s.createIndex('localDate','localDate')}
+    ['todos','habits','habitLogs'].forEach(n=>{if(!d.objectStoreNames.contains(n))d.createObjectStore(n,{keyPath:'id'})});
+    if(!d.objectStoreNames.contains('settings'))d.createObjectStore('settings',{keyPath:'key'})};
+  q.onsuccess=()=>{db=q.result;res()};q.onerror=()=>res()}catch(e){res()}})}
+let opened=null;
+function tx(store,fn){return (opened||Promise.resolve()).then(()=>new Promise(res=>{if(!db)return res();try{const t=db.transaction(store,'readwrite');fn(t.objectStore(store));t.oncomplete=()=>res();t.onerror=()=>res()}catch(e){res()}}))}
+function put(store,items){items=[].concat(items);items.forEach(r=>{S[store]=S[store].filter(x=>x.id!==r.id);S[store].push(r)});return tx(store,s=>items.forEach(r=>s.put(r)))}
+function del(store,ids){ids=[].concat(ids);S[store]=S[store].filter(x=>!ids.includes(x.id));return tx(store,s=>ids.forEach(id=>s.delete(id)))}
+function setSetting(key,value){S.settings[key]=value;return tx('settings',s=>s.put({key,value}))}
+function getAll(store){return new Promise(res=>{if(!db)return res([]);try{const q=db.transaction(store).objectStore(store).getAll();q.onsuccess=()=>res(q.result||[]);q.onerror=()=>res([])}catch(e){res([])}})}
+async function loadAll(){for(const n of STORES){const fromDb=await getAll(n),ids=new Set(fromDb.map(x=>x.id));S[n]=fromDb.concat(S[n].filter(x=>!ids.has(x.id)))}(await getAll('settings')).forEach(r=>{S.settings[r.key]=r.value})}
+
+/* ---------- player and session detection ---------- */
 function focusBlocks(v){const out=[];for(let k=1;k<=v.n;k++){const start=v.intro+(k-1)*(v.f+v.b)*60;out.push({k,start,end:start+v.f*60})}return out}
-
-let db=null,mem=[];
-function openDB(){return new Promise(res=>{try{const q=indexedDB.open('focusroom',1);q.onupgradeneeded=()=>{const s=q.result.createObjectStore('sessions',{keyPath:'id'});s.createIndex('localDate','localDate')};q.onsuccess=()=>{db=q.result;res()};q.onerror=()=>res()}catch(e){res()}})}
-function tx(fn){return new Promise(res=>{if(!db)return res();try{const t=db.transaction('sessions','readwrite');fn(t.objectStore('sessions'));t.oncomplete=()=>res();t.onerror=()=>res()}catch(e){res()}})}
-function putRecs(recs){recs.forEach(r=>{mem=mem.filter(x=>x.id!==r.id);mem.push(r)});return tx(s=>recs.forEach(r=>s.put(r)))}
-function delRec(id){mem=mem.filter(x=>x.id!==id);return tx(s=>s.delete(id))}
-function clearAll(){mem=[];return tx(s=>s.clear())}
-function loadAll(){return new Promise(res=>{if(!db)return res();try{const q=db.transaction('sessions').objectStore('sessions').getAll();q.onsuccess=()=>{mem=q.result||[];res()};q.onerror=()=>res()}catch(e){res()}})}
-
-let v=VIDEOS[0],blocks=focusBlocks(v),playId=newId(),watched={},done=new Set(),player=null,lastT=null,lastWall=null;
+let v=VIDEOS[0],blocks=focusBlocks(v),playId=newId(),watched={},done=new Set(),player=null,lastT=null,lastWall=null,curT=0;
 
 function checkDone(t){
   const fresh=[];
   blocks.forEach(b=>{
     if(done.has(b.k)||t<b.end)return;
-    const need=(b.end-b.start)*COUNT_AT;
-    if((watched[b.k]||0)>=need){
+    if((watched[b.k]||0)>=(b.end-b.start)*COUNT_AT){
       done.add(b.k);const now=new Date();
-      fresh.push({id:playId+':'+b.k,playId,videoId:v.id,videoName:v.name,focusIndex:b.k,focusMinutes:v.f,endedAt:now.toISOString(),localDate:localDate(now),tz:Intl.DateTimeFormat().resolvedOptions().timeZone});
+      fresh.push({id:playId+':'+b.k,playId,videoId:v.id,videoName:v.name,focusIndex:b.k,focusMinutes:v.f,endedAt:now.toISOString(),localDate:localDate(now),studyDay:studyDay(now),tz:Intl.DateTimeFormat().resolvedOptions().timeZone});
     }
   });
-  if(fresh.length)putRecs(fresh).then(renderWidgets);
+  if(fresh.length)put('sessions',fresh).then(renderWidgets);
 }
+function phaseAt(t){
+  if(t<v.intro)return{p:'focus'};
+  const b=blocks.find(x=>t>=x.start&&t<x.end);if(b)return{p:'focus',b};
+  const nb=blocks.find(x=>t<x.start);if(nb)return{p:'break',next:nb};
+  return{p:'done'};
+}
+
+/* ---------- focus mode: the video fills the screen during focus, the desk comes back on breaks ---------- */
+let focusMode=false,manual=null,lastPhase=null,fsByUs=false;
+function applyMode(t){
+  const ph=phaseAt(t);
+  if(ph.p!==lastPhase){manual=null;lastPhase=ph.p}
+  const big=manual?manual==='timer':(focusMode&&ph.p==='focus');
+  document.body.classList.toggle('immersed',big);
+  const bb=$('breakbar');
+  if(ph.p==='break'&&!big){bb.classList.add('on');$('brTime').textContent=mmss(ph.next.start-t)}else bb.classList.remove('on');
+}
+function setFocusMode(on){
+  focusMode=on;manual=null;
+  $('fmBtn').textContent=on?'Exit focus mode':'Focus mode';
+  if(on){try{const p=document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen();if(p&&p.then)p.then(()=>{fsByUs=true}).catch(()=>{})}catch(e){}}
+  else if(document.fullscreenElement&&fsByUs){fsByUs=false;document.exitFullscreen().catch(()=>{})}
+  applyMode(curT);
+}
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&fsByUs){fsByUs=false;if(focusMode)setFocusMode(false)}});
+$('fmBtn').addEventListener('click',()=>setFocusMode(!focusMode));
+$('fmExit').addEventListener('click',()=>setFocusMode(false));
+$('fmDesk').addEventListener('click',()=>{manual='desk';applyMode(curT)});
+$('brBack').addEventListener('click',()=>{manual='timer';applyMode(curT)});
 
 function poll(){
   if(!player||!player.getCurrentTime)return;
@@ -162,15 +254,11 @@ function poll(){
   const t=player.getCurrentTime()||0,wall=performance.now();
   if(playing&&lastT!==null){
     const dv=t-lastT,dw=(wall-lastWall)/1000*(player.getPlaybackRate?player.getPlaybackRate():1);
-    if(dv>0&&Math.abs(dv-dw)<5){
-      blocks.forEach(b=>{const a=Math.max(b.start,lastT),z=Math.min(b.end,t);if(z>a)watched[b.k]=(watched[b.k]||0)+(z-a)});
-    }
+    if(dv>0&&Math.abs(dv-dw)<5)blocks.forEach(b=>{const a=Math.max(b.start,lastT),z=Math.min(b.end,t);if(z>a)watched[b.k]=(watched[b.k]||0)+(z-a)});
   }
-  lastT=t;lastWall=wall;
-  checkDone(t);
-  renderStatus(t,playing);
+  lastT=t;lastWall=wall;curT=t;
+  checkDone(t);renderStatus(t,playing);applyMode(t);
 }
-
 function renderStatus(t,playing){
   const b=blocks.find(x=>t>=x.start&&t<x.end);
   if(b){const p=Math.min(100,Math.round((watched[b.k]||0)/(b.end-b.start)*100));
@@ -178,62 +266,139 @@ function renderStatus(t,playing){
     $('wBar').style.width=(done.has(b.k)?100:p)+'%';}
   else{const n=blocks.filter(x=>done.has(x.k)).length;$('status').textContent=t<v.intro?'Starting…':n+' of '+v.n+' focus sessions logged from this play';$('wBar').style.width='0%'}
 }
-
 function loadVideo(nv,autoplay){
-  v=nv;blocks=focusBlocks(v);playId=newId();watched={};done=new Set();lastT=null;
+  v=nv;blocks=focusBlocks(v);playId=newId();watched={};done=new Set();lastT=null;curT=0;
   $('vName').textContent=v.name;$('vFmt').textContent=v.f+'/'+v.b+' × '+v.n+' · no music, just bells';
   document.querySelectorAll('#pick button').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.id===v.id)));
   if(player&&player.loadVideoById){autoplay?player.loadVideoById(v.id):player.cueVideoById(v.id)}
-  renderStatus(0,false);
+  renderStatus(0,false);applyMode(0);
 }
+$('pick').innerHTML=VIDEOS.map(x=>'<button type="button" data-id="'+esc(x.id)+'" aria-pressed="false"><img alt="" loading="lazy" src="https://i.ytimg.com/vi/'+encodeURIComponent(x.id)+'/mqdefault.jpg">'+esc(x.name)+'<small>'+x.f+'/'+x.b+' × '+x.n+'</small></button>').join('');
+$('pick').addEventListener('click',e=>{const b=e.target.closest('button');if(b)loadVideo(VIDEOS.find(x=>x.id===b.dataset.id),true)});
 
-function renderPick(){
-  $('pick').innerHTML=VIDEOS.map(x=>'<button type="button" data-id="'+esc(x.id)+'" aria-pressed="false"><img alt="" loading="lazy" src="https://i.ytimg.com/vi/'+encodeURIComponent(x.id)+'/mqdefault.jpg">'+esc(x.name)+'<small>'+x.f+'/'+x.b+' × '+x.n+'</small></button>').join('');
+/* ---------- widgets ---------- */
+const TYPES={
+  todo:{title:"Today's to-do",sub:'clears at 3 AM'},
+  study:{title:'Study time',sub:'auto-logged'},
+  habits:{title:'Habits',sub:'last 7 days'}
+};
+const DEFAULT_LAYOUT=['todo','study','habits'];
+const layout=()=>(Array.isArray(S.settings.layout)?S.settings.layout:DEFAULT_LAYOUT).filter(t=>TYPES[t]);
+const wd=d=>d.toLocaleDateString('en',{weekday:'narrow'});
+const wdl=d=>d.toLocaleDateString('en',{weekday:'long'});
+function minutesByDay(){const m={};S.sessions.forEach(r=>{const k=r.endedAt?studyDay(new Date(r.endedAt)):r.localDate;m[k]=(m[k]||0)+(r.focusMinutes||0)});return m}
+const fmtMin=m=>m>=60?Math.floor(m/60)+'h '+(m%60)+'m':m+'m';
+
+function wTodo(){
+  const d=today(),items=S.todos.filter(x=>x.day===d).sort((a,b)=>a.createdAt-b.createdAt),n=items.filter(x=>x.done).length;
+  return (items.length?'<ul class="todo">'+items.map(x=>'<li class="'+(x.done?'done':'')+'"><input type="checkbox" id="td-'+esc(x.id)+'" data-act="todoToggle" data-id="'+esc(x.id)+'"'+(x.done?' checked':'')+'><label for="td-'+esc(x.id)+'">'+esc(x.text)+'</label><button class="ib" type="button" data-act="todoDel" data-id="'+esc(x.id)+'" aria-label="Delete task">×</button></li>').join('')+'</ul><p class="mute" style="margin:8px 0 0">'+n+' of '+items.length+' done</p>'
+    :'<p class="mute" style="margin:0">A fresh page. What do you want to get done today?</p>')
+   +'<form class="add" data-form="todo"><input id="todoIn" maxlength="120" placeholder="Add a task for today" aria-label="New task" autocomplete="off"><button class="btn" type="submit">Add</button></form>';
 }
+function wStudy(){
+  const by=minutesByDay(),d=today(),ds=days7(),tm=by[d]||0;
+  const cnt=S.sessions.filter(r=>(r.endedAt?studyDay(new Date(r.endedAt)):r.localDate)===d).length;
+  const wk=ds.reduce((a,x)=>a+(by[localDate(x)]||0),0),max=Math.max(120,...ds.map(x=>by[localDate(x)]||0));
+  const recent=[...S.sessions].sort((a,b)=>String(b.endedAt).localeCompare(String(a.endedAt))).slice(0,6);
+  return '<div class="stats"><div><b>'+fmtMin(tm)+'</b><span class="mute">today</span></div><div><b>'+cnt+'</b><span class="mute">sessions</span></div><div><b>'+fmtMin(wk)+'</b><span class="mute">last 7 days</span></div></div>'
+   +'<div class="week" aria-label="Focused minutes, last 7 days">'+ds.map(x=>{const k=localDate(x),m=by[k]||0;return '<div class="'+(k===d?'today':'')+'" title="'+m+' min"><i style="height:'+Math.max(4,m/max*76)+'px"></i><span>'+wd(x)+'</span></div>'}).join('')+'</div>'
+   +'<details><summary>Recent sessions</summary>'+(recent.length?'<ul class="log">'+recent.map(r=>'<li><div>'+esc(r.videoName)+' · Focus '+esc(r.focusIndex)+'<small>'+esc(r.focusMinutes)+' min · '+esc(new Date(r.endedAt).toLocaleString('en',{month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'}))+'</small></div><button class="ib" type="button" data-act="sesDel" data-id="'+esc(r.id)+'" aria-label="Delete this session">×</button></li>').join('')+'</ul>':'<p class="mute" style="margin:6px 0 0">No sessions yet. Watch a focus block to the end and it shows up here.</p>')+'</details>';
+}
+function wHabits(){
+  const ds=days7(),by=minutesByDay(),hs=[...S.habits].sort((a,b)=>a.createdAt-b.createdAt);
+  const logs=new Set(S.habitLogs.map(x=>x.id));
+  let h='<div class="hab"><span></span>'+ds.map(x=>'<span class="d">'+wd(x)+'</span>').join('')+'<span></span>';
+  hs.forEach(x=>{
+    h+='<span>'+esc(x.name)+(x.auto?' <span class="mute">· auto</span>':'')+'</span>';
+    ds.forEach(dd=>{const k=localDate(dd),lab=esc(x.name)+', '+wdl(dd);
+      if(x.auto){const ok=(by[k]||0)>=x.auto;h+='<span class="dot'+(ok?' on':'')+'" role="img" aria-label="'+lab+': '+(ok?'done':'not yet')+'"></span>'}
+      else{const ok=logs.has(x.id+':'+k);h+='<button type="button" class="dot'+(ok?' on':'')+'" data-act="habTog" data-id="'+esc(x.id)+'" data-day="'+k+'" aria-pressed="'+ok+'" aria-label="'+lab+'"></button>'}});
+    h+='<span class="hx">'+(x.auto?'<select data-act="habHours" data-id="'+esc(x.id)+'" aria-label="Hours for '+esc(x.name)+'">'+[1,2,3,4,5,6,8].map(n=>'<option value="'+n*60+'"'+(x.auto===n*60?' selected':'')+'>'+n+'h</option>').join('')+'</select>':'')+'<button class="ib" type="button" data-act="habDel" data-id="'+esc(x.id)+'" aria-label="Remove habit '+esc(x.name)+'">×</button></span>';
+  });
+  h+='</div>';
+  if(!hs.length)h+='<p class="mute" style="margin:8px 0 0">No habits yet. Add one below.</p>';
+  return h+'<form class="add" data-form="habit"><input id="habIn" maxlength="40" placeholder="New habit, like Read 20 pages" aria-label="New habit" autocomplete="off"><button class="btn" type="submit">Add</button></form>';
+}
+const BODY={todo:wTodo,study:wStudy,habits:wHabits};
 
 function renderWidgets(){
-  const today=localDate(new Date()),by={};mem.forEach(r=>{by[r.localDate]=(by[r.localDate]||0)+r.focusMinutes});
-  const tr=mem.filter(r=>r.localDate===today),tm=tr.reduce((a,r)=>a+r.focusMinutes,0);
-  $('tMin').textContent=tm>=60?Math.floor(tm/60)+'h '+(tm%60)+'m':tm+'m';$('tCnt').textContent=tr.length;
-  const days=[];for(let i=6;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);days.push(d)}
-  const max=Math.max(120,...days.map(d=>by[localDate(d)]||0)),wd=d=>d.toLocaleDateString('en',{weekday:'narrow'});
-  $('week').innerHTML=days.map(d=>{const ld=localDate(d),m=by[ld]||0;return '<div class="'+(ld===today?'today':'')+'" title="'+m+' min"><i style="height:'+Math.max(4,m/max*76)+'px"></i><span>'+wd(d)+'</span></div>'}).join('');
-  $('habit').innerHTML=days.map(d=>'<span>'+wd(d)+'</span>').join('')+days.map(d=>{const ok=(by[localDate(d)]||0)>=120;return '<i class="'+(ok?'on':'')+'" aria-label="'+d.toLocaleDateString('en',{weekday:'long'})+': '+(ok?'done':'not yet')+'"></i>'}).join('');
-  const recent=[...mem].sort((a,b)=>String(b.endedAt).localeCompare(String(a.endedAt))).slice(0,10);
-  $('log').innerHTML=recent.map(r=>'<li><div>'+esc(r.videoName)+' · Focus '+esc(r.focusIndex)+'<small>'+esc(r.focusMinutes)+' min · '+esc(new Date(r.endedAt).toLocaleString('en',{month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'}))+'</small></div><button class="x" type="button" data-del="'+esc(r.id)+'" aria-label="Delete this session">×</button></li>').join('');
-  $('empty').style.display=mem.length?'none':'block';
+  const L=layout(),keep={},act=document.activeElement&&document.activeElement.id;
+  ['todoIn','habIn'].forEach(id=>{const el=$(id);if(el)keep[id]=el.value});
+  $('widgets').innerHTML=L.map((t,i)=>'<section class="card" data-type="'+t+'"><div class="wh"><h2>'+TYPES[t].title+'</h2><span class="mute">'+TYPES[t].sub+'</span><span class="wedit"><button class="ib" type="button" data-act="up" data-i="'+i+'" aria-label="Move '+TYPES[t].title+' up"'+(i===0?' disabled':'')+'>↑</button><button class="ib" type="button" data-act="down" data-i="'+i+'" aria-label="Move '+TYPES[t].title+' down"'+(i===L.length-1?' disabled':'')+'>↓</button><button class="ib" type="button" data-act="wDel" data-i="'+i+'" aria-label="Remove '+TYPES[t].title+'">×</button></span></div>'+BODY[t]()+'</section>').join('');
+  const missing=Object.keys(TYPES).filter(t=>!L.includes(t));
+  Object.keys(keep).forEach(id=>{const el=$(id);if(el)el.value=keep[id]});
+  if(act&&keep[act]!==undefined&&$(act))$(act).focus();
+  $('addRow').innerHTML=missing.length?missing.map(t=>'<button class="btn" type="button" data-add="'+t+'">+ '+TYPES[t].title+'</button>').join(''):'<span class="mute">All widgets are on your desk.</span>';
 }
 
-$('pick').addEventListener('click',e=>{const b=e.target.closest('button');if(b)loadVideo(VIDEOS.find(x=>x.id===b.dataset.id),true)});
-$('log').addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(b)delRec(b.dataset.del).then(renderWidgets)});
+$('widgets').addEventListener('click',e=>{
+  const b=e.target.closest('[data-act]');if(!b||b.tagName==='SELECT')return;
+  const a=b.dataset.act,id=b.dataset.id,L=layout().slice(),i=+b.dataset.i;
+  if(a==='todoDel')del('todos',id).then(renderWidgets);
+  else if(a==='sesDel')del('sessions',id).then(renderWidgets);
+  else if(a==='habTog'){const k=id+':'+b.dataset.day;(S.habitLogs.some(x=>x.id===k)?del('habitLogs',k):put('habitLogs',{id:k,habitId:id,day:b.dataset.day})).then(renderWidgets)}
+  else if(a==='habDel'){const ids=S.habitLogs.filter(x=>x.habitId===id).map(x=>x.id);del('habitLogs',ids).then(()=>del('habits',id)).then(renderWidgets)}
+  else if(a==='up'&&i>0){[L[i-1],L[i]]=[L[i],L[i-1]];setSetting('layout',L).then(renderWidgets)}
+  else if(a==='down'&&i<L.length-1){[L[i+1],L[i]]=[L[i],L[i+1]];setSetting('layout',L).then(renderWidgets)}
+  else if(a==='wDel'){L.splice(i,1);setSetting('layout',L).then(renderWidgets)}
+});
+$('widgets').addEventListener('change',e=>{
+  const t=e.target;
+  if(t.dataset.act==='todoToggle'){const x=S.todos.find(y=>y.id===t.dataset.id);if(x)put('todos',{...x,done:t.checked}).then(renderWidgets)}
+  if(t.dataset.act==='habHours'){const x=S.habits.find(y=>y.id===t.dataset.id);if(x)put('habits',{...x,auto:+t.value,name:'Study '+(+t.value/60)+(+t.value===60?' hour':' hours')}).then(renderWidgets)}
+});
+$('widgets').addEventListener('submit',e=>{
+  e.preventDefault();const f=e.target.dataset.form;
+  if(f==='todo'){const v2=$('todoIn').value.trim();if(!v2)return;$('todoIn').value='';put('todos',{id:newId(),day:today(),text:v2,done:false,createdAt:Date.now()}).then(()=>{renderWidgets();$('todoIn').focus()})}
+  if(f==='habit'){const v2=$('habIn').value.trim();if(!v2)return;$('habIn').value='';put('habits',{id:newId(),name:v2,auto:0,createdAt:Date.now()}).then(()=>{renderWidgets();$('habIn').focus()})}
+});
+$('addRow').addEventListener('click',e=>{const b=e.target.closest('[data-add]');if(b)setSetting('layout',layout().concat(b.dataset.add)).then(renderWidgets)});
+$('editBtn').addEventListener('click',()=>{const on=document.body.classList.toggle('editing');$('editBtn').textContent=on?'Done':'Customize';$('editBtn').setAttribute('aria-pressed',String(on))});
+
+/* a new day at 3 AM: yesterday's to-dos are cleared */
+let dayNow=null;
+function rollDay(){const d=today();if(d===dayNow)return;dayNow=d;const old=S.todos.filter(x=>x.day!==d).map(x=>x.id);(old.length?del('todos',old):Promise.resolve()).then(renderWidgets)}
+
+/* ---------- data: backup, restore, clear ---------- */
 $('backup').addEventListener('click',()=>{
-  const blob=new Blob([JSON.stringify(mem,null,2)],{type:'application/json'}),a=document.createElement('a');
-  a.href=URL.createObjectURL(blob);a.download='focus-room-log-'+localDate(new Date())+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
-  $('toolMsg').textContent='Saved '+mem.length+' sessions to a file.';
+  const data={app:'the-focus-room',version:2,sessions:S.sessions,todos:S.todos,habits:S.habits,habitLogs:S.habitLogs,layout:layout()};
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));
+  a.download='focus-room-backup-'+localDate(new Date())+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+  $('toolMsg').textContent='Saved a backup with '+S.sessions.length+' sessions.';
 });
 $('restore').addEventListener('change',e=>{
   const f=e.target.files[0];if(!f)return;
-  f.text().then(t=>{const arr=JSON.parse(t);if(!Array.isArray(arr))throw 0;
-    const ok=arr.filter(r=>r&&typeof r.id==='string'&&typeof r.localDate==='string'&&Number.isFinite(r.focusMinutes)).map(r=>({id:r.id,playId:String(r.playId||''),videoId:String(r.videoId||''),videoName:String(r.videoName||''),focusIndex:Number(r.focusIndex)||0,focusMinutes:r.focusMinutes,endedAt:String(r.endedAt||''),localDate:r.localDate,tz:String(r.tz||'')}));
-    return putRecs(ok).then(()=>{renderWidgets();$('toolMsg').textContent='Restored '+ok.length+' sessions. Ones you already had were not doubled.'})})
-  .catch(()=>{$('toolMsg').textContent='That file could not be read.'});e.target.value='';
+  f.text().then(async t=>{
+    const j=JSON.parse(t),src=Array.isArray(j)?{sessions:j}:j;
+    const ses=(src.sessions||[]).filter(r=>r&&typeof r.id==='string'&&Number.isFinite(r.focusMinutes)).map(r=>({id:r.id,playId:String(r.playId||''),videoId:String(r.videoId||''),videoName:String(r.videoName||''),focusIndex:Number(r.focusIndex)||0,focusMinutes:r.focusMinutes,endedAt:String(r.endedAt||''),localDate:String(r.localDate||''),studyDay:String(r.studyDay||''),tz:String(r.tz||'')}));
+    const hab=(src.habits||[]).filter(r=>r&&typeof r.id==='string').map(r=>({id:r.id,name:String(r.name||'').slice(0,40),auto:Number(r.auto)||0,createdAt:Number(r.createdAt)||Date.now()}));
+    const hl=(src.habitLogs||[]).filter(r=>r&&typeof r.id==='string').map(r=>({id:r.id,habitId:String(r.habitId||''),day:String(r.day||'')}));
+    const td=(src.todos||[]).filter(r=>r&&typeof r.id==='string'&&r.day===today()).map(r=>({id:r.id,day:r.day,text:String(r.text||'').slice(0,120),done:!!r.done,createdAt:Number(r.createdAt)||Date.now()}));
+    await put('sessions',ses);await put('habits',hab);await put('habitLogs',hl);await put('todos',td);
+    if(Array.isArray(src.layout))await setSetting('layout',src.layout.filter(x=>TYPES[x]));
+    renderWidgets();$('toolMsg').textContent='Restored '+ses.length+' sessions. Anything you already had was not doubled.';
+  }).catch(()=>{$('toolMsg').textContent='That file could not be read.'});e.target.value='';
 });
 let armed=false;
-$('clear').addEventListener('click',()=>{if(!armed){armed=true;$('clear').textContent='Click again to delete all';$('toolMsg').textContent='This removes every session in this browser. Download a backup first if you want to keep them.';setTimeout(()=>{armed=false;$('clear').textContent='Clear all'},5000);return}
-  armed=false;$('clear').textContent='Clear all';clearAll().then(()=>{renderWidgets();$('toolMsg').textContent='All sessions deleted.'})});
+$('clear').addEventListener('click',()=>{
+  if(!armed){armed=true;$('clear').textContent='Click again to delete';$('toolMsg').textContent='This removes every study session in this browser. To-dos and habits stay.';setTimeout(()=>{armed=false;$('clear').textContent='Clear study log'},5000);return}
+  armed=false;$('clear').textContent='Clear study log';del('sessions',S.sessions.map(x=>x.id)).then(()=>{renderWidgets();$('toolMsg').textContent='Study log cleared.'});
+});
 
+/* ---------- start ---------- */
 window.onYouTubeIframeAPIReady=()=>{
   player=new YT.Player('player',{host:'https://www.youtube-nocookie.com',videoId:v.id,
-    playerVars:{rel:0,playsinline:1,origin:location.origin},
+    playerVars:{rel:0,playsinline:1,fs:0,origin:location.origin},
     events:{onStateChange:()=>poll()}});
 };
-renderPick();loadVideo(v,false);renderWidgets();
-openDB().then(loadAll).then(()=>{
-  renderWidgets();
-  $('store').textContent=db?'Saved in this browser':'Storage unavailable: the log lasts until you close the page';
+loadVideo(v,false);$('widgets').innerHTML='<p class="mute">Opening your desk…</p>';
+opened=openDB();opened.then(loadAll).then(async()=>{
+  if(!S.settings.habitsSeeded){await put('habits',{id:'auto-study',name:'Study 2 hours',auto:120,createdAt:0});await setSetting('habitsSeeded',true)}
+  dayNow=null;rollDay();renderWidgets();
+  $('store').textContent=db?'Saved in this browser':'Storage unavailable: your desk lasts until you close the page';
   try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
 });
-setInterval(poll,1000);
+setInterval(()=>{poll();if(dayNow)rollDay()},1000);
 const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';document.head.appendChild(s);
 }
 </script>
