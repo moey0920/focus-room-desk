@@ -2,67 +2,84 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<title>the focus room · study desk</title>
+<title>the focus room</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="focus room">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#F5EFE7">
+<script>try{const t=localStorage.getItem('fr-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,400;12..96,500&family=Instrument+Serif:ital@0;1&family=Playfair+Display&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#F5EFE7,#1C1419);--card:light-dark(#FFFDF9,#281D25);--ink:light-dark(#4B2550,#F1E6EC);--mute:light-dark(#6E5868,#BBA9B6);--line:light-dark(#E6DCD2,#3C2D38);--soft:light-dark(#EDE3EA,#3A2B36);--note:light-dark(#FFF8DC,#3A3122)}
+:root{color-scheme:light dark;--bg:light-dark(#F5EFE7,#1C1419);--card:light-dark(#FFFDF9,#281D25);--ink:light-dark(#4B2550,#F1E6EC);--mute:light-dark(#6E5868,#BBA9B6);--line:light-dark(#E6DCD2,#3C2D38);--soft:light-dark(#EDE3EA,#3A2B36)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Bricolage Grotesque',system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Bricolage Grotesque',system-ui,sans-serif;overflow-x:clip;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
 button,input,select{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 .mute{color:var(--mute);font-size:13px}
-.btn{min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:14px;display:inline-flex;align-items:center;gap:6px}
+.btn{min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:14px;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
 .btn.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
 .card h2{margin:0;font-size:16px;font-weight:500}
 
-header{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:14px 2vw;border-bottom:1px solid var(--line)}
-.logo{font-family:'Playfair Display',serif;font-size:21px}
-.hright{margin-left:auto;display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:12px 2vw;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;margin-right:auto}
+.brand img{width:38px;height:38px;border-radius:50%;display:block}
+.logo{font-family:'Playfair Display',serif;font-size:21px;white-space:nowrap}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;background:var(--card)}
+.seg button{border:0;background:none;border-radius:999px;min-height:34px;padding:0 16px;font-size:14px;color:var(--mute)}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.ibtn{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--card);display:inline-flex;align-items:center;justify-content:center;padding:0}
+body.view-focus #editBtn{display:none}
 
 main{--stage:min(calc((100vh - 230px) * 16 / 9),64vw);display:grid;grid-template-columns:minmax(0,var(--stage)) minmax(300px,1fr);gap:24px;padding:24px 2vw 40px;align-items:start}
-@media (max-width:900px){main{grid-template-columns:minmax(0,1fr)}}
-.stage{display:flex;flex-direction:column;gap:14px}
+body.view-focus main{--stage:calc((100vh - 150px) * 16 / 9);grid-template-columns:minmax(0,var(--stage)) minmax(260px,340px);justify-content:center}
+@media (max-width:900px){main,body.view-focus main{grid-template-columns:minmax(0,1fr)}}
+.stage{display:flex;flex-direction:column;gap:12px}
 .tv{position:relative;aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:#2A1A27}
 .tv iframe,.tv #player{position:absolute;inset:0;width:100%;height:100%;border:0}
 .warn{background:#FFF1B5;color:#43302E;border-radius:12px;padding:12px 16px;font-size:14px;display:none}
-.now{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px}
-.now b{font-size:19px;font-weight:500}
+.now{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px}
+.now b{font-size:clamp(16px,1.4vw,19px);font-weight:500}
+.now .btn{margin-left:auto}
 .status{font-size:14px;color:var(--mute)}
 .meter{height:6px;border-radius:3px;background:var(--soft);overflow:hidden;position:relative;margin-top:6px}
 .meter i{display:block;height:100%;width:0;background:var(--ink)}
 .meter s{position:absolute;left:80%;top:0;bottom:0;width:2px;background:var(--mute)}
+#pickCard[hidden]{display:none}
+body.view-focus #pickCard,body.view-focus #pickBtn{display:none}
 .pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:12px}
 .pick button{background:none;border:1px solid var(--line);border-radius:12px;padding:8px;text-align:left;font-size:14px}
 .pick button[aria-pressed=true]{outline:2px solid var(--ink);outline-offset:1px}
 .pick img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px;margin-bottom:6px;background:var(--soft)}
 .pick small{display:block;color:var(--mute);font-size:12px}
 
-.breakbar{display:none;align-items:center;flex-wrap:wrap;gap:10px 16px;background:var(--ink);color:var(--bg);border-radius:16px;padding:14px 20px}
-.breakbar.on{display:flex}
-.breakbar b{font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;font-size:26px}
-.breakbar .btn{margin-left:auto;background:transparent;color:inherit;border-color:currentColor}
-
 .side{display:flex;flex-direction:column;gap:16px}
-.sidehead{display:flex;align-items:center;gap:10px}
-.sidehead h2{margin:0 auto 0 0;font-size:15px;font-weight:500;color:var(--mute)}
 .wgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;align-items:start}
+body.view-focus .wgrid{grid-template-columns:minmax(0,1fr)}
+body.view-focus .wgrid section:not([data-type=todo]),body.view-focus .addw{display:none}
+.todayline{display:none;font-size:14px;color:var(--mute);padding:0 4px}
+body.view-focus .todayline{display:block}
 .wh{display:flex;align-items:baseline;gap:8px;margin-bottom:12px}
 .wh .mute{margin-left:auto}
 .wedit{display:none;margin-left:auto;gap:4px}
 body.editing .wedit{display:flex}
 body.editing .wh .mute{display:none}
-.ib{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:none;color:var(--mute);font-size:15px;line-height:1}
+.ib{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:none;color:var(--mute);font-size:15px;line-height:1;flex:none}
 .addw{display:none;border:1.5px dashed var(--line);border-radius:16px;padding:14px 16px}
 body.editing .addw{display:block}
 .addw .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
 
-.stats{display:flex;gap:26px;margin-bottom:14px}
-.stats b{display:block;font-size:32px;font-weight:300;line-height:1.1;font-variant-numeric:tabular-nums}
+.stats{display:flex;flex-wrap:wrap;gap:6px 24px;margin-bottom:14px}
+.stats b{display:block;font-size:clamp(22px,2.1vw,32px);font-weight:300;line-height:1.15;font-variant-numeric:tabular-nums;white-space:nowrap}
 .week{display:flex;align-items:flex-end;gap:8px;height:96px}
 .week div{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end}
 .week i{display:block;width:100%;border-radius:6px;background:var(--soft);min-height:4px}
@@ -74,9 +91,10 @@ details summary{cursor:pointer;font-size:13px;color:var(--mute);margin-top:12px}
 .log li div{flex:1}
 .log small{display:block;color:var(--mute);font-size:12px}
 
-.hab{display:grid;grid-template-columns:minmax(0,1fr) repeat(7,26px) auto;gap:8px 6px;align-items:center;font-size:14px}
+.hab{display:grid;grid-template-columns:minmax(0,1fr) repeat(7,minmax(20px,26px)) auto;gap:8px 4px;align-items:center;font-size:14px}
+.hab .hn{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hab .d{font-size:11px;color:var(--mute);text-align:center}
-.dot{width:24px;height:24px;border-radius:50%;border:1.5px solid var(--line);background:none;padding:0;display:block;margin:0 auto}
+.dot{width:22px;height:22px;border-radius:50%;border:1.5px solid var(--line);background:none;padding:0;display:block;margin:0 auto}
 .dot.on{background:var(--ink);border-color:var(--ink)}
 span.dot{cursor:default}
 .hx{display:flex;align-items:center;gap:4px}
@@ -94,70 +112,100 @@ body.editing .hx>*{display:inline-block}
 .todo .done label{color:var(--mute);text-decoration:line-through}
 .todo .ib{width:30px;height:30px}
 
-.data{font-size:13px;color:var(--mute)}
-.data .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+dialog{border:1px solid var(--line);border-radius:20px;background:var(--card);color:var(--ink);padding:0;width:min(560px,calc(100vw - 32px));max-height:calc(100vh - 48px)}
+dialog::backdrop{background:rgba(28,20,25,.45)}
+.dlg{padding:22px 24px}
+.dlg h2{margin:0 0 4px;font-size:20px;font-weight:500}
+.set{padding:16px 0;border-top:1px solid var(--line)}
+.set:first-of-type{border-top:0}
+.set h3{margin:0 0 4px;font-size:15px;font-weight:500}
+.set p{margin:0 0 10px;font-size:13px;color:var(--mute)}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts label{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;border:1px solid var(--line);border-radius:999px;cursor:pointer;font-size:14px}
+.opts input{accent-color:var(--ink)}
+.opts label:has(input:checked){border-color:var(--ink);background:var(--soft)}
+.dlg select{min-height:40px;border:1px solid var(--line);border-radius:10px;background:var(--card);padding:0 10px}
+.dlg .row{display:flex;flex-wrap:wrap;gap:8px}
 footer{text-align:center;padding:0 16px 28px;font-size:12px;color:var(--mute)}
-
-body.immersed{overflow:hidden}
-body.immersed .tv{position:fixed;inset:0;border-radius:0;z-index:50;background:#000;aspect-ratio:auto}
-.fm{display:none;position:fixed;right:20px;bottom:20px;z-index:60;gap:8px;opacity:.35;transition:opacity .2s}
-.fm:hover,.fm:focus-within{opacity:1}
-body.immersed .fm{display:flex}
-.fm .btn{background:rgba(20,12,18,.75);color:#F7F0E3;border-color:rgba(247,240,227,.4)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
 <header>
-<svg width="28" height="28" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M9 6h14l-4 9h-6z" fill="currentColor"/><circle cx="16" cy="12" r="1.8" fill="#FFF1B5" stroke="none"/><path d="M16 15v10M10 26h12"/></svg>
-<span class="logo">the focus room.</span>
-<div class="hright">
-<span class="mute" id="store">Checking storage…</span>
-<button class="btn pri" id="fmBtn" type="button">Focus mode</button>
-</div>
+<div class="brand"><img src="logo.png" alt=""><span class="logo">the focus room.</span></div>
+<div class="seg" role="group" aria-label="Screen"><button type="button" id="vFocus" aria-pressed="false">Focus</button><button type="button" id="vDesk" aria-pressed="true">Desk</button></div>
+<button class="btn" id="editBtn" type="button" aria-pressed="false">Customize</button>
+<button class="ibtn" id="setBtn" type="button" aria-label="Settings"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
 </header>
 
 <main>
 <section class="stage" aria-label="Timer">
 <div class="warn" id="warn">This page needs to be opened from its website address (https://…). Opened as a file on your computer, YouTube may refuse to play.</div>
-<div class="breakbar" id="breakbar" role="status"><span><b id="brTime">5:00</b> <span id="brText">of break left. The timer comes back when focus starts.</span></span><button class="btn" id="brBack" type="button">Back to the timer</button></div>
 <div class="tv"><div id="player"></div></div>
 <div>
-<div class="now"><b id="vName"></b><span class="mute" id="vFmt"></span></div>
+<div class="now"><b id="vName"></b><span class="mute" id="vFmt"></span><button class="btn" id="pickBtn" type="button" aria-expanded="false" aria-controls="pickCard">Change timer</button></div>
 <div class="status" id="status">Press play on the video to start.</div>
 <div class="meter" aria-hidden="true"><i id="wBar"></i><s></s></div>
 </div>
-<div class="card">
-<h2>Pick a timer</h2>
+<div class="card" id="pickCard" hidden>
+<div style="display:flex;align-items:center;gap:8px"><h2 style="margin-right:auto">Pick a timer</h2><button class="ib" id="pickClose" type="button" aria-label="Close timer list">×</button></div>
 <div class="pick" id="pick"></div>
 </div>
 </section>
 
 <aside class="side" aria-label="Your desk">
-<div class="sidehead"><h2>Your desk</h2><button class="btn" id="editBtn" type="button" aria-pressed="false">Customize</button></div>
+<div class="todayline" id="todayline"></div>
 <div class="wgrid" id="widgets"></div>
 <div class="addw" id="addw"><span class="mute">Add a widget</span><div class="row" id="addRow"></div></div>
-<details class="card data">
-<summary style="margin:0">Your data</summary>
-<p style="margin:10px 0 0">Everything stays in this browser. Download a backup now and then so you don't lose it.</p>
+</aside>
+</main>
+<footer>Vol.3 · Your study log stays in this browser.</footer>
+
+<dialog id="setDlg" aria-labelledby="setTitle">
+<form method="dialog" class="dlg">
+<div style="display:flex;align-items:center"><h2 id="setTitle" style="margin-right:auto">Settings</h2><button class="ib" value="close" aria-label="Close settings">×</button></div>
+<div class="set">
+<h3>Breaks</h3>
+<p>When a focus block ends, the desk opens so you can check your to-dos. When the next focus block starts, the timer screen comes back.</p>
+<div class="opts"><label><input type="radio" name="auto" value="on"> Switch screens for me</label><label><input type="radio" name="auto" value="off"> Stay where I am</label></div>
+</div>
+<div class="set">
+<h3>Colors</h3>
+<p>"Match my device" turns dark when your device switches to dark mode, often at night.</p>
+<div class="opts"><label><input type="radio" name="theme" value="auto"> Match my device</label><label><input type="radio" name="theme" value="light"> Always light</label><label><input type="radio" name="theme" value="dark"> Always dark</label></div>
+</div>
+<div class="set">
+<h3>New day starts at</h3>
+<p>Your to-do list clears and the study log starts a new day at this time. Late night study counts toward the day before.</p>
+<select id="dayStart" aria-label="New day starts at"><option value="0">12 AM</option><option value="1">1 AM</option><option value="2">2 AM</option><option value="3">3 AM</option><option value="4">4 AM</option><option value="5">5 AM</option></select>
+</div>
+<div class="set">
+<h3>Open it like an app</h3>
+<p>iPad: tap Share, then Add to Home Screen. Mac Safari: File, then Add to Dock. Chrome: the install icon in the address bar. It opens without tabs or the address bar. On iPad and in Safari's Dock app, the study log is kept separately from the browser, so move it once with a backup.</p>
+</div>
+<div class="set">
+<h3>Your data</h3>
+<p id="store">Checking storage…</p>
 <div class="row">
 <button class="btn" id="backup" type="button">Download backup</button>
 <label class="btn">Restore backup<input type="file" id="restore" accept="application/json,.json" hidden></label>
 <button class="btn" id="clear" type="button">Clear study log</button>
 </div>
 <p id="toolMsg" style="margin:8px 0 0" aria-live="polite"></p>
-</details>
-</aside>
-</main>
-<div class="fm"><button class="btn" id="fmDesk" type="button">Show desk</button><button class="btn" id="fmExit" type="button">Exit focus mode</button></div>
-<footer>Vol.2 · Your study log stays in this browser. A new day starts at 3 AM.</footer>
+</div>
+</form>
+</dialog>
 
 <script>
-/* ===== Timers you can pick =====
+/* ===== Timers you can pick (newest first) =====
    Add a video: copy one line and change it.
    id = the part after youtu.be/   f = focus minutes   b = break minutes   n = number of focus sessions
    intro = seconds before Focus 1 starts (3 for every video so far) */
 const VIDEOS=[
+ {id:'XUKN1uxCbfk',name:'Pistachio Latte',f:90,b:15,n:3,intro:3},
+ {id:'mhzsKArtbw8',name:'Holiday Wish',f:25,b:5,n:4,intro:3},
+ {id:'MFE62C5EFKo',name:'Sugared Apricot',f:25,b:5,n:4,intro:3},
+ {id:'v9qvJFO6E4Y',name:'Poached Pear',f:60,b:10,n:4,intro:3},
  {id:'EOJkeToZjZ4',name:'Snow Day Crush',f:90,b:15,n:3,intro:3},
  {id:'xX3wVU_Mxfw',name:'Vanilla Moon',f:45,b:10,n:4,intro:3},
  {id:'hewWGqz2AB8',name:'Peppermint Rose',f:50,b:10,n:4,intro:3},
@@ -169,43 +217,42 @@ const VIDEOS=[
  {id:'INywhBc-0Do',name:'Lavender Lemonade',f:25,b:5,n:4,intro:3},
  {id:'gUPPwv8cCOg',name:'Olive Theory',f:15,b:5,n:4,intro:3}
 ];
-const COUNT_AT=0.8;      /* a focus block is logged when at least 80% of it was really played */
-const DAY_START_HOUR=3;  /* a new day (and a fresh to-do list) starts at 3 AM */
+const COUNT_AT=0.8; /* a focus block is logged when at least 80% of it was really played */
 
 {
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pad=n=>String(n).padStart(2,'0');
 const localDate=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
-const shifted=d=>new Date(d.getTime()-DAY_START_HOUR*3600e3);
+const dayStart=()=>Number.isFinite(S.settings.dayStart)?S.settings.dayStart:3;
+const shifted=d=>new Date(d.getTime()-dayStart()*3600e3);
 const studyDay=d=>localDate(shifted(d));
 const today=()=>studyDay(new Date());
 const days7=()=>{const out=[],base=shifted(new Date());for(let i=6;i>=0;i--){const d=new Date(base);d.setDate(d.getDate()-i);out.push(d)}return out};
 const newId=()=>(crypto.randomUUID?crypto.randomUUID():Date.now()+'-'+Math.random().toString(36).slice(2));
-const mmss=s=>{s=Math.max(0,Math.ceil(s));return Math.floor(s/60)+':'+pad(s%60)};
+const hourLabel=h=>h===0?'12 AM':h+' AM';
 if(location.protocol==='file:')$('warn').style.display='block';
 
-/* ---------- storage (IndexedDB, version 2 keeps the Vol.1 study log) ---------- */
+/* ---------- storage (IndexedDB "focusroom" v2: the same storage as Vol.1 and Vol.2) ---------- */
 const STORES=['sessions','todos','habits','habitLogs'];
 const S={sessions:[],todos:[],habits:[],habitLogs:[],settings:{}};
-let db=null;
+let db=null,opened=null;
 function openDB(){return new Promise(res=>{try{const q=indexedDB.open('focusroom',2);
   q.onupgradeneeded=()=>{const d=q.result;
     if(!d.objectStoreNames.contains('sessions')){const s=d.createObjectStore('sessions',{keyPath:'id'});s.createIndex('localDate','localDate')}
     ['todos','habits','habitLogs'].forEach(n=>{if(!d.objectStoreNames.contains(n))d.createObjectStore(n,{keyPath:'id'})});
     if(!d.objectStoreNames.contains('settings'))d.createObjectStore('settings',{keyPath:'key'})};
   q.onsuccess=()=>{db=q.result;res()};q.onerror=()=>res()}catch(e){res()}})}
-let opened=null;
 function tx(store,fn){return (opened||Promise.resolve()).then(()=>new Promise(res=>{if(!db)return res();try{const t=db.transaction(store,'readwrite');fn(t.objectStore(store));t.oncomplete=()=>res();t.onerror=()=>res()}catch(e){res()}}))}
 function put(store,items){items=[].concat(items);items.forEach(r=>{S[store]=S[store].filter(x=>x.id!==r.id);S[store].push(r)});return tx(store,s=>items.forEach(r=>s.put(r)))}
 function del(store,ids){ids=[].concat(ids);S[store]=S[store].filter(x=>!ids.includes(x.id));return tx(store,s=>ids.forEach(id=>s.delete(id)))}
 function setSetting(key,value){S.settings[key]=value;return tx('settings',s=>s.put({key,value}))}
 function getAll(store){return new Promise(res=>{if(!db)return res([]);try{const q=db.transaction(store).objectStore(store).getAll();q.onsuccess=()=>res(q.result||[]);q.onerror=()=>res([])}catch(e){res([])}})}
-async function loadAll(){for(const n of STORES){const fromDb=await getAll(n),ids=new Set(fromDb.map(x=>x.id));S[n]=fromDb.concat(S[n].filter(x=>!ids.has(x.id)))}(await getAll('settings')).forEach(r=>{S.settings[r.key]=r.value})}
+async function loadAll(){for(const n of STORES){const fromDb=await getAll(n),ids=new Set(fromDb.map(x=>x.id));S[n]=fromDb.concat(S[n].filter(x=>!ids.has(x.id)))}(await getAll('settings')).forEach(r=>{if(!(r.key in S.settings))S.settings[r.key]=r.value})}
 
 /* ---------- player and session detection ---------- */
 function focusBlocks(v){const out=[];for(let k=1;k<=v.n;k++){const start=v.intro+(k-1)*(v.f+v.b)*60;out.push({k,start,end:start+v.f*60})}return out}
-let v=VIDEOS[0],blocks=focusBlocks(v),playId=newId(),watched={},done=new Set(),player=null,lastT=null,lastWall=null,curT=0;
+let v=VIDEOS[0],blocks=focusBlocks(v),playId=newId(),watched={},done=new Set(),player=null,lastT=null,lastWall=null;
 
 function checkDone(t){
   const fresh=[];
@@ -219,34 +266,28 @@ function checkDone(t){
   if(fresh.length)put('sessions',fresh).then(renderWidgets);
 }
 function phaseAt(t){
-  if(t<v.intro)return{p:'focus'};
-  const b=blocks.find(x=>t>=x.start&&t<x.end);if(b)return{p:'focus',b};
-  const nb=blocks.find(x=>t<x.start);if(nb)return{p:'break',next:nb};
-  return{p:'done'};
+  if(t<v.intro)return 'focus';
+  if(blocks.some(x=>t>=x.start&&t<x.end))return 'focus';
+  return blocks.some(x=>t<x.start)?'break':'done';
 }
 
-/* ---------- focus mode: the video fills the screen during focus, the desk comes back on breaks ---------- */
-let focusMode=false,manual=null,lastPhase=null,fsByUs=false;
-function applyMode(t){
-  const ph=phaseAt(t);
-  if(ph.p!==lastPhase){manual=null;lastPhase=ph.p}
-  const big=manual?manual==='timer':(focusMode&&ph.p==='focus');
-  document.body.classList.toggle('immersed',big);
-  const bb=$('breakbar');
-  if(ph.p==='break'&&!big){bb.classList.add('on');$('brTime').textContent=mmss(ph.next.start-t)}else bb.classList.remove('on');
+/* ---------- two screens: Focus (timer + to-do) and Desk (everything) ---------- */
+let view='desk',lastPhase=null,wasPlaying=false;
+function setView(vw){
+  view=vw;document.body.classList.toggle('view-focus',vw==='focus');
+  $('vFocus').setAttribute('aria-pressed',String(vw==='focus'));$('vDesk').setAttribute('aria-pressed',String(vw==='desk'));
+  if(vw==='focus'){setEditing(false);showPick(false)}
 }
-function setFocusMode(on){
-  focusMode=on;manual=null;
-  $('fmBtn').textContent=on?'Exit focus mode':'Focus mode';
-  if(on){try{const p=document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen();if(p&&p.then)p.then(()=>{fsByUs=true}).catch(()=>{})}catch(e){}}
-  else if(document.fullscreenElement&&fsByUs){fsByUs=false;document.exitFullscreen().catch(()=>{})}
-  applyMode(curT);
+$('vFocus').addEventListener('click',()=>setView('focus'));
+$('vDesk').addEventListener('click',()=>setView('desk'));
+function autoSwitch(t,playing){
+  const ph=phaseAt(t),auto=S.settings.autoView!==false;
+  if(auto){
+    if(playing&&ph==='focus'&&(!wasPlaying||lastPhase!=='focus'))setView('focus');
+    else if(ph!==lastPhase&&(ph==='break'||ph==='done')&&lastPhase==='focus'&&playing)setView('desk');
+  }
+  lastPhase=ph;wasPlaying=playing;
 }
-document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&fsByUs){fsByUs=false;if(focusMode)setFocusMode(false)}});
-$('fmBtn').addEventListener('click',()=>setFocusMode(!focusMode));
-$('fmExit').addEventListener('click',()=>setFocusMode(false));
-$('fmDesk').addEventListener('click',()=>{manual='desk';applyMode(curT)});
-$('brBack').addEventListener('click',()=>{manual='timer';applyMode(curT)});
 
 function poll(){
   if(!player||!player.getCurrentTime)return;
@@ -256,37 +297,41 @@ function poll(){
     const dv=t-lastT,dw=(wall-lastWall)/1000*(player.getPlaybackRate?player.getPlaybackRate():1);
     if(dv>0&&Math.abs(dv-dw)<5)blocks.forEach(b=>{const a=Math.max(b.start,lastT),z=Math.min(b.end,t);if(z>a)watched[b.k]=(watched[b.k]||0)+(z-a)});
   }
-  lastT=t;lastWall=wall;curT=t;
-  checkDone(t);renderStatus(t,playing);applyMode(t);
+  lastT=t;lastWall=wall;
+  checkDone(t);renderStatus(t,playing);autoSwitch(t,playing);
 }
 function renderStatus(t,playing){
   const b=blocks.find(x=>t>=x.start&&t<x.end);
   if(b){const p=Math.min(100,Math.round((watched[b.k]||0)/(b.end-b.start)*100));
     $('status').textContent='Focus '+b.k+' of '+v.n+(done.has(b.k)?' · logged':' · '+p+'% played'+(playing?'':' · paused'));
     $('wBar').style.width=(done.has(b.k)?100:p)+'%';}
-  else{const n=blocks.filter(x=>done.has(x.k)).length;$('status').textContent=t<v.intro?'Starting…':n+' of '+v.n+' focus sessions logged from this play';$('wBar').style.width='0%'}
+  else{const n=blocks.filter(x=>done.has(x.k)).length;$('status').textContent=t<v.intro?'Starting…':(phaseAt(t)==='break'?'Break · ':'')+n+' of '+v.n+' focus sessions logged from this play';$('wBar').style.width='0%'}
 }
 function loadVideo(nv,autoplay){
-  v=nv;blocks=focusBlocks(v);playId=newId();watched={};done=new Set();lastT=null;curT=0;
+  v=nv;blocks=focusBlocks(v);playId=newId();watched={};done=new Set();lastT=null;lastPhase=null;wasPlaying=false;
   $('vName').textContent=v.name;$('vFmt').textContent=v.f+'/'+v.b+' × '+v.n+' · no music, just bells';
   document.querySelectorAll('#pick button').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.id===v.id)));
   if(player&&player.loadVideoById){autoplay?player.loadVideoById(v.id):player.cueVideoById(v.id)}
-  renderStatus(0,false);applyMode(0);
+  renderStatus(0,false);
 }
+function showPick(on){$('pickCard').hidden=!on;$('pickBtn').setAttribute('aria-expanded',String(on));$('pickBtn').textContent=on?'Hide timers':'Change timer'}
+$('pickBtn').addEventListener('click',()=>showPick($('pickCard').hidden));
+$('pickClose').addEventListener('click',()=>showPick(false));
 $('pick').innerHTML=VIDEOS.map(x=>'<button type="button" data-id="'+esc(x.id)+'" aria-pressed="false"><img alt="" loading="lazy" src="https://i.ytimg.com/vi/'+encodeURIComponent(x.id)+'/mqdefault.jpg">'+esc(x.name)+'<small>'+x.f+'/'+x.b+' × '+x.n+'</small></button>').join('');
-$('pick').addEventListener('click',e=>{const b=e.target.closest('button');if(b)loadVideo(VIDEOS.find(x=>x.id===b.dataset.id),true)});
+$('pick').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const nv=VIDEOS.find(x=>x.id===b.dataset.id);loadVideo(nv,true);setSetting('lastVideo',nv.id);showPick(false)});
 
 /* ---------- widgets ---------- */
 const TYPES={
-  todo:{title:"Today's to-do",sub:'clears at 3 AM'},
-  study:{title:'Study time',sub:'auto-logged'},
-  habits:{title:'Habits',sub:'last 7 days'}
+  todo:{title:"Today's to-do",sub:()=>'clears at '+hourLabel(dayStart())},
+  study:{title:'Study time',sub:()=>'auto-logged'},
+  habits:{title:'Habits',sub:()=>'last 7 days'}
 };
 const DEFAULT_LAYOUT=['todo','study','habits'];
 const layout=()=>(Array.isArray(S.settings.layout)?S.settings.layout:DEFAULT_LAYOUT).filter(t=>TYPES[t]);
 const wd=d=>d.toLocaleDateString('en',{weekday:'narrow'});
 const wdl=d=>d.toLocaleDateString('en',{weekday:'long'});
-function minutesByDay(){const m={};S.sessions.forEach(r=>{const k=r.endedAt?studyDay(new Date(r.endedAt)):r.localDate;m[k]=(m[k]||0)+(r.focusMinutes||0)});return m}
+const dayOf=r=>r.endedAt?studyDay(new Date(r.endedAt)):r.localDate;
+function minutesByDay(){const m={};S.sessions.forEach(r=>{const k=dayOf(r);m[k]=(m[k]||0)+(r.focusMinutes||0)});return m}
 const fmtMin=m=>m>=60?Math.floor(m/60)+'h '+(m%60)+'m':m+'m';
 
 function wTodo(){
@@ -297,7 +342,7 @@ function wTodo(){
 }
 function wStudy(){
   const by=minutesByDay(),d=today(),ds=days7(),tm=by[d]||0;
-  const cnt=S.sessions.filter(r=>(r.endedAt?studyDay(new Date(r.endedAt)):r.localDate)===d).length;
+  const cnt=S.sessions.filter(r=>dayOf(r)===d).length;
   const wk=ds.reduce((a,x)=>a+(by[localDate(x)]||0),0),max=Math.max(120,...ds.map(x=>by[localDate(x)]||0));
   const recent=[...S.sessions].sort((a,b)=>String(b.endedAt).localeCompare(String(a.endedAt))).slice(0,6);
   return '<div class="stats"><div><b>'+fmtMin(tm)+'</b><span class="mute">today</span></div><div><b>'+cnt+'</b><span class="mute">sessions</span></div><div><b>'+fmtMin(wk)+'</b><span class="mute">last 7 days</span></div></div>'
@@ -309,7 +354,7 @@ function wHabits(){
   const logs=new Set(S.habitLogs.map(x=>x.id));
   let h='<div class="hab"><span></span>'+ds.map(x=>'<span class="d">'+wd(x)+'</span>').join('')+'<span></span>';
   hs.forEach(x=>{
-    h+='<span>'+esc(x.name)+(x.auto?' <span class="mute">· auto</span>':'')+'</span>';
+    h+='<span class="hn" title="'+esc(x.name)+'">'+esc(x.name)+(x.auto?' <span class="mute">· auto</span>':'')+'</span>';
     ds.forEach(dd=>{const k=localDate(dd),lab=esc(x.name)+', '+wdl(dd);
       if(x.auto){const ok=(by[k]||0)>=x.auto;h+='<span class="dot'+(ok?' on':'')+'" role="img" aria-label="'+lab+': '+(ok?'done':'not yet')+'"></span>'}
       else{const ok=logs.has(x.id+':'+k);h+='<button type="button" class="dot'+(ok?' on':'')+'" data-act="habTog" data-id="'+esc(x.id)+'" data-day="'+k+'" aria-pressed="'+ok+'" aria-label="'+lab+'"></button>'}});
@@ -324,15 +369,16 @@ const BODY={todo:wTodo,study:wStudy,habits:wHabits};
 function renderWidgets(){
   const L=layout(),keep={},act=document.activeElement&&document.activeElement.id;
   ['todoIn','habIn'].forEach(id=>{const el=$(id);if(el)keep[id]=el.value});
-  $('widgets').innerHTML=L.map((t,i)=>'<section class="card" data-type="'+t+'"><div class="wh"><h2>'+TYPES[t].title+'</h2><span class="mute">'+TYPES[t].sub+'</span><span class="wedit"><button class="ib" type="button" data-act="up" data-i="'+i+'" aria-label="Move '+TYPES[t].title+' up"'+(i===0?' disabled':'')+'>↑</button><button class="ib" type="button" data-act="down" data-i="'+i+'" aria-label="Move '+TYPES[t].title+' down"'+(i===L.length-1?' disabled':'')+'>↓</button><button class="ib" type="button" data-act="wDel" data-i="'+i+'" aria-label="Remove '+TYPES[t].title+'">×</button></span></div>'+BODY[t]()+'</section>').join('');
-  const missing=Object.keys(TYPES).filter(t=>!L.includes(t));
+  $('widgets').innerHTML=L.map((t,i)=>'<section class="card" data-type="'+t+'"><div class="wh"><h2>'+TYPES[t].title+'</h2><span class="mute">'+TYPES[t].sub()+'</span><span class="wedit"><button class="ib" type="button" data-act="up" data-i="'+i+'" aria-label="Move '+TYPES[t].title+' up"'+(i===0?' disabled':'')+'>↑</button><button class="ib" type="button" data-act="down" data-i="'+i+'" aria-label="Move '+TYPES[t].title+' down"'+(i===L.length-1?' disabled':'')+'>↓</button><button class="ib" type="button" data-act="wDel" data-i="'+i+'" aria-label="Remove '+TYPES[t].title+'">×</button></span></div>'+BODY[t]()+'</section>').join('');
   Object.keys(keep).forEach(id=>{const el=$(id);if(el)el.value=keep[id]});
   if(act&&keep[act]!==undefined&&$(act))$(act).focus();
+  const by=minutesByDay();$('todayline').textContent='Today: '+fmtMin(by[today()]||0)+' focused';
+  const missing=Object.keys(TYPES).filter(t=>!L.includes(t));
   $('addRow').innerHTML=missing.length?missing.map(t=>'<button class="btn" type="button" data-add="'+t+'">+ '+TYPES[t].title+'</button>').join(''):'<span class="mute">All widgets are on your desk.</span>';
 }
 
 $('widgets').addEventListener('click',e=>{
-  const b=e.target.closest('[data-act]');if(!b||b.tagName==='SELECT')return;
+  const b=e.target.closest('[data-act]');if(!b||b.tagName==='SELECT'||b.tagName==='INPUT')return;
   const a=b.dataset.act,id=b.dataset.id,L=layout().slice(),i=+b.dataset.i;
   if(a==='todoDel')del('todos',id).then(renderWidgets);
   else if(a==='sesDel')del('sessions',id).then(renderWidgets);
@@ -349,19 +395,40 @@ $('widgets').addEventListener('change',e=>{
 });
 $('widgets').addEventListener('submit',e=>{
   e.preventDefault();const f=e.target.dataset.form;
-  if(f==='todo'){const v2=$('todoIn').value.trim();if(!v2)return;$('todoIn').value='';put('todos',{id:newId(),day:today(),text:v2,done:false,createdAt:Date.now()}).then(()=>{renderWidgets();$('todoIn').focus()})}
-  if(f==='habit'){const v2=$('habIn').value.trim();if(!v2)return;$('habIn').value='';put('habits',{id:newId(),name:v2,auto:0,createdAt:Date.now()}).then(()=>{renderWidgets();$('habIn').focus()})}
+  if(f==='todo'){const t=$('todoIn').value.trim();if(!t)return;$('todoIn').value='';put('todos',{id:newId(),day:today(),text:t,done:false,createdAt:Date.now()}).then(()=>{renderWidgets();$('todoIn').focus()})}
+  if(f==='habit'){const t=$('habIn').value.trim();if(!t)return;$('habIn').value='';put('habits',{id:newId(),name:t,auto:0,createdAt:Date.now()}).then(()=>{renderWidgets();$('habIn').focus()})}
 });
 $('addRow').addEventListener('click',e=>{const b=e.target.closest('[data-add]');if(b)setSetting('layout',layout().concat(b.dataset.add)).then(renderWidgets)});
-$('editBtn').addEventListener('click',()=>{const on=document.body.classList.toggle('editing');$('editBtn').textContent=on?'Done':'Customize';$('editBtn').setAttribute('aria-pressed',String(on))});
+function setEditing(on){document.body.classList.toggle('editing',on);$('editBtn').textContent=on?'Done':'Customize';$('editBtn').setAttribute('aria-pressed',String(on))}
+$('editBtn').addEventListener('click',()=>{const on=!document.body.classList.contains('editing');if(on)setView('desk');setEditing(on)});
 
-/* a new day at 3 AM: yesterday's to-dos are cleared */
+/* a new day: yesterday's to-dos are cleared */
 let dayNow=null;
 function rollDay(){const d=today();if(d===dayNow)return;dayNow=d;const old=S.todos.filter(x=>x.day!==d).map(x=>x.id);(old.length?del('todos',old):Promise.resolve()).then(renderWidgets)}
 
+/* ---------- settings ---------- */
+function applyTheme(){
+  const t=S.settings.theme||'auto';
+  if(t==='auto')delete document.documentElement.dataset.theme;else document.documentElement.dataset.theme=t;
+  try{localStorage.setItem('fr-theme',t)}catch(e){}
+}
+$('setBtn').addEventListener('click',()=>{
+  const f=$('setDlg');
+  f.querySelector('input[name=auto][value='+(S.settings.autoView===false?'off':'on')+']').checked=true;
+  f.querySelector('input[name=theme][value='+(S.settings.theme||'auto')+']').checked=true;
+  $('dayStart').value=String(dayStart());
+  if(f.showModal)f.showModal();else f.setAttribute('open','');
+});
+$('setDlg').addEventListener('change',e=>{
+  const t=e.target;
+  if(t.name==='auto')setSetting('autoView',t.value==='on');
+  if(t.name==='theme'){setSetting('theme',t.value);applyTheme()}
+  if(t.id==='dayStart'){setSetting('dayStart',+t.value).then(()=>{dayNow=null;rollDay()})}
+});
+
 /* ---------- data: backup, restore, clear ---------- */
 $('backup').addEventListener('click',()=>{
-  const data={app:'the-focus-room',version:2,sessions:S.sessions,todos:S.todos,habits:S.habits,habitLogs:S.habitLogs,layout:layout()};
+  const data={app:'the-focus-room',version:3,sessions:S.sessions,todos:S.todos,habits:S.habits,habitLogs:S.habitLogs,layout:layout()};
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));
   a.download='focus-room-backup-'+localDate(new Date())+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
   $('toolMsg').textContent='Saved a backup with '+S.sessions.length+' sessions.';
@@ -388,14 +455,18 @@ $('clear').addEventListener('click',()=>{
 /* ---------- start ---------- */
 window.onYouTubeIframeAPIReady=()=>{
   player=new YT.Player('player',{host:'https://www.youtube-nocookie.com',videoId:v.id,
-    playerVars:{rel:0,playsinline:1,fs:0,origin:location.origin},
+    playerVars:{rel:0,playsinline:1,origin:location.origin},
     events:{onStateChange:()=>poll()}});
 };
 loadVideo(v,false);$('widgets').innerHTML='<p class="mute">Opening your desk…</p>';
-opened=openDB();opened.then(loadAll).then(async()=>{
+opened=openDB();
+opened.then(loadAll).then(async()=>{
   if(!S.settings.habitsSeeded){await put('habits',{id:'auto-study',name:'Study 2 hours',auto:120,createdAt:0});await setSetting('habitsSeeded',true)}
+  applyTheme();
+  const lv=VIDEOS.find(x=>x.id===S.settings.lastVideo);
+  if(lv&&lv!==v){loadVideo(lv,false)}
   dayNow=null;rollDay();renderWidgets();
-  $('store').textContent=db?'Saved in this browser':'Storage unavailable: your desk lasts until you close the page';
+  $('store').textContent=db?'Everything is saved in this browser, on this device. Download a backup now and then so you never lose it.':'Storage is not available here, so your desk lasts only until you close the page.';
   try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
 });
 setInterval(()=>{poll();if(dayNow)rollDay()},1000);
